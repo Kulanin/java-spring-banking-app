@@ -1,0 +1,15 @@
+name: Keep Render Service Alive
+
+on:
+  schedule:
+    # Runs every 10 minutes (Render spins down after 15 minutes of inactivity)
+    - cron: '*/10 * * * *'
+  workflow_dispatch: # Lets you test the workflow manually from the GitHub Actions tab
+
+jobs:
+  ping-health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render /api/health endpoint
+        run: |
+          curl -fsS --retry 3 --max-time 60 "https://banking-simulator-xq4p.onrender.com/api/health"
