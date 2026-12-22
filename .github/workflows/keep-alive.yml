@@ -12,4 +12,4 @@ jobs:
     steps:
       - name: Ping Render /api/health endpoint
         run: |
-          curl -fsS --retry 3 --max-time 60 "https://banking-simulator-xq4p.onrender.com/api/health"
+          curl -fsS --retry 3 --max-time 120 "https://bank-simulator-app.onrender.com/api/health"
